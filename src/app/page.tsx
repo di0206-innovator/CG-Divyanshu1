@@ -909,8 +909,17 @@ export default function HomePage() {
                     stroke="currentColor"
                     strokeWidth="2.5"
                   />
-                  <circle cx="40" cy="22" r="10" fill="#F2542D" />
-                  <circle cx="40" cy="22" r="4" fill="#111111" />
+                  <motion.g
+                    animate={{ x: [0, -7, 7, 0] }}
+                    transition={{
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    <circle cx="40" cy="22" r="10" fill="#F2542D" />
+                    <circle cx="40" cy="22" r="4" fill="#111111" />
+                  </motion.g>
                 </svg>
                 <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--cg-crimson)] font-semibold">
                   Field Telemetry
