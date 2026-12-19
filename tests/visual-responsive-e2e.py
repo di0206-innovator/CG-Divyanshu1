@@ -482,14 +482,15 @@ def run_typography_tokens_and_svg_check(browser, base_url: str) -> None:
     assert tokens["crimson"] in ("#7a0404", "rgb(122, 4, 4)"), f"Unexpected --cg-crimson: {tokens}"
     assert tokens["coral"] in ("#f2542d", "rgb(242, 84, 45)"), f"Unexpected --cg-coral: {tokens}"
     assert tokens["cream"] in ("#f5ece0", "rgb(245, 236, 224)"), f"Unexpected --cg-cream: {tokens}"
-    assert tokens["ink"] in ("#111111", "rgb(17, 17, 17)"), f"Unexpected --cg-ink: {tokens}"
+    assert tokens["ink"] in ("#111", "#111111", "rgb(17, 17, 17)"), f"Unexpected --cg-ink: {tokens}"
     assert tokens["fontDisplayVar"], "Missing --font-display CSS variable"
     assert tokens["fontSerifVar"], "Missing --font-serif CSS variable"
     assert tokens["fontSansVar"], "Missing --font-sans CSS variable"
 
     joined = inspection["joinedFamilies"]
-    for expected_font in ["barlow condensed", "instrument serif", "dm sans"]:
-        assert expected_font in joined, (
+    joined_compact = joined.replace(" ", "")
+    for expected_font in ["barlowcondensed", "instrumentserif", "dmsans"]:
+        assert expected_font in joined_compact, (
             f"Expected font family {expected_font!r} to be active on /, found: {joined}"
         )
 
@@ -597,9 +598,7 @@ def run_interactive_motion_and_drawer_checks(
     assert menu_btn.get_attribute("aria-expanded") == "false", (
         "Expected menu button aria-expanded='false' after drawer navigation"
     )
-    assert drawer_nav.count() == 0 or not drawer_nav.is_visible(), (
-        "Expected drawer to close after clicking route link"
-    )
+    drawer_nav.wait_for(state="hidden", timeout=3000)
 
     # Navigate back to / and hover numbered directory rows
     goto_ready(page, f"{base_url}/", settle_ms=450)
@@ -641,6 +640,7 @@ def run_interactive_motion_and_drawer_checks(
 
     m_drawer.get_by_role("link", name="PRICING", exact=True).click()
     m_page.wait_for_url("**/pricing", timeout=8000)
+    m_drawer.wait_for(state="hidden", timeout=3000)
     assert_curtain_non_blocking(m_page, "mobile-after-drawer-nav")
     m_context.close()
     m_tracker.assert_clean()
