@@ -21,6 +21,7 @@ import {
   UserPlus,
   XCircle,
 } from "lucide-react";
+import { createClient as createSupabaseBrowserClient } from "@/utils/supabase/client";
 import { useSignals } from "@/components/SignalContext";
 import { TopographicPattern } from "@/components/TopographicPattern";
 import { SAAS_PLANS } from "@/lib/plansData";
@@ -332,6 +333,22 @@ function ProfileInner() {
                   {authError}
                 </div>
               )}
+
+              <button
+                type="button"
+                onClick={async () => {
+                  const supabase = createSupabaseBrowserClient();
+                  await supabase.auth.signInWithOAuth({
+                    provider: "google",
+                    options: {
+                      redirectTo: `${window.location.origin}/auth/callback`,
+                    },
+                  });
+                }}
+                className="w-full py-2.5 px-4 bg-[var(--cg-ink)] text-[var(--cg-cream)] font-display text-base tracking-wide hover:bg-[var(--cg-crimson)] transition-colors cursor-pointer mb-4"
+              >
+                CONTINUE WITH GOOGLE
+              </button>
 
               <form onSubmit={handleAuthSubmit} className="space-y-4">
                 {authTab === "register" && (

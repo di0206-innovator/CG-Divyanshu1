@@ -1,6 +1,18 @@
--- CommonGround Supabase PostgreSQL Schema & Row Level Security
+-- CommonGround Isolated Supabase PostgreSQL Schema & Row Level Security
+-- Prefixed with cg_ so this project has its own dedicated set of tables.
 
-create table if not exists public.open_spaces (
+create table if not exists public.cg_profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  email text,
+  full_name text,
+  avatar_url text,
+  role text not null default 'user',
+  preferred_city text,
+  saved_spaces text[] not null default '{}',
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.cg_open_spaces (
   id text primary key,
   name text not null,
   category text not null,
@@ -20,11 +32,11 @@ create table if not exists public.open_spaces (
   created_at timestamptz not null default now()
 );
 
-create table if not exists public.bookings (
+create table if not exists public.cg_bookings (
   id text primary key,
   reference text not null unique,
   user_id uuid references auth.users(id) on delete set null,
-  space_id text not null references public.open_spaces(id) on delete cascade,
+  space_id text not null references public.cg_open_spaces(id) on delete cascade,
   resource_id text,
   visit_date date not null,
   start_time text not null,
@@ -38,10 +50,10 @@ create table if not exists public.bookings (
   created_at timestamptz not null default now()
 );
 
-create table if not exists public.community_signals (
+create table if not exists public.cg_community_signals (
   id text primary key,
   user_id uuid references auth.users(id) on delete set null,
-  space_id text references public.open_spaces(id) on delete set null,
+  space_id text references public.cg_open_spaces(id) on delete set null,
   type text not null,
   title text not null,
   description text not null,
@@ -53,13 +65,18 @@ create table if not exists public.community_signals (
 );
 
 -- Enable Row Level Security
-alter table public.open_spaces enable row level security;
-alter table public.bookings enable row level security;
-alter table public.community_signals enable row level security;
+alter table public.cg_profiles enable row level security;
+alter table public.cg_open_spaces enable row level security;
+alter table public.cg_bookings enable row level security;
+alter table public.cg_community_signals enable row level security;
 
--- Public read policies
-create policy "Public read open_spaces" on public.open_spaces for select using (true);
-create policy "Public read community_signals" on public.community_signals for select using (true);
-create policy "Authenticated insert community_signals" on public.community_signals for insert with check (auth.uid() is not null);
-create policy "Users read own bookings" on public.bookings for select using (auth.uid() = user_id or user_id is null);
-create policy "Users insert bookings" on public.bookings for insert with check (auth.uid() = user_id or user_id is null);
+-- Policies
+create policy "Users read own cg_profile" on public.cg_profiles for select using (auth.uid() = id);
+create policy "Users upsert own cg_profile" on public.cg_profiles for insert with check (auth.uid() = id);
+create policy "Users update own cg_profile" on public.cg_profiles for update using (auth.uid() = id);
+
+create policy "Public read cg_open_spaces" on public.cg_open_spaces for select using (true);
+create policy "Public read cg_community_signals" on public.cg_community_signals for select using (true);
+create policy "Authenticated insert cg_community_signals" on public.cg_community_signals for insert with check (auth.uid() is not null);
+create policy "Users read own cg_bookings" on public.cg_bookings for select using (auth.uid() = user_id or user_id is null);
+create policy "Users insert cg_bookings" on public.cg_bookings for insert with check (auth.uid() = user_id or user_id is null);
