@@ -789,11 +789,11 @@ export default function HomePage() {
                   opacity: 1,
                   scale: 1,
                   rotate: (hoveredRowIdx ?? 0) % 2 === 0 ? -4 : 3,
-                  y: previewY - 120,
+                  y: Math.max(-24, Math.min(120, previewY - 160)),
                 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-none absolute left-8 lg:left-16 top-24 z-30 w-60 lg:w-72 bg-[var(--cg-ink)] border-2 border-[var(--cg-cream)] shadow-2xl overflow-hidden"
+                className="pointer-events-none absolute right-6 lg:right-12 top-6 z-30 w-60 lg:w-72 bg-[var(--cg-ink)] border-2 border-[var(--cg-cream)] shadow-2xl overflow-hidden"
               >
                 <div className="relative h-44 w-full">
                   <Image
