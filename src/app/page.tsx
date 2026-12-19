@@ -55,7 +55,7 @@ const HERO_LINES = [
 ];
 
 const subscribeFinePointer = (callback: () => void) => {
-  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  if (typeof window === "undefined" || !window.matchMedia) return () => { };
   const mq = window.matchMedia("(pointer: fine) and (hover: hover)");
   mq.addEventListener("change", callback);
   return () => mq.removeEventListener("change", callback);
@@ -260,11 +260,10 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => setSelectedCity(null)}
-              className={`px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
-                selectedCity === null
-                  ? "bg-[var(--cg-cream)] text-[var(--cg-ink)]"
-                  : "bg-black/30 text-[var(--cg-cream)] hover:bg-black/50"
-              }`}
+              className={`px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${selectedCity === null
+                ? "bg-[var(--cg-cream)] text-[var(--cg-ink)]"
+                : "bg-black/30 text-[var(--cg-cream)] hover:bg-black/50"
+                }`}
             >
               All Cities ({cities.length})
             </button>
@@ -273,11 +272,10 @@ export default function HomePage() {
                 key={city}
                 type="button"
                 onClick={() => setSelectedCity(city)}
-                className={`px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
-                  selectedCity === city
-                    ? "bg-[var(--cg-cream)] text-[var(--cg-ink)]"
-                    : "bg-black/30 text-[var(--cg-cream)] hover:bg-black/50"
-                }`}
+                className={`px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${selectedCity === city
+                  ? "bg-[var(--cg-cream)] text-[var(--cg-ink)]"
+                  : "bg-black/30 text-[var(--cg-cream)] hover:bg-black/50"
+                  }`}
               >
                 {city}
               </button>
@@ -415,11 +413,10 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-2 font-semibold text-[var(--cg-ink)]">
               <span
-                className={`w-2 h-2 rounded-full ${
-                  liveConnected
-                    ? "bg-emerald-500 animate-pulse"
-                    : "bg-[var(--cg-amber)]"
-                }`}
+                className={`w-2 h-2 rounded-full ${liveConnected
+                  ? "bg-emerald-500 animate-pulse"
+                  : "bg-[var(--cg-amber)]"
+                  }`}
               />
               {liveConnected ? "LIVE TELEMETRY" : "LIVE SYNC"}
             </span>
@@ -719,7 +716,7 @@ export default function HomePage() {
                 Math.round(
                   ((space.currentOccupancy || 0) /
                     Math.max(1, space.capacity || 100)) *
-                    100
+                  100
                 )
               );
 
@@ -730,9 +727,8 @@ export default function HomePage() {
                   onMouseEnter={(e) => handleRowPointerEnter(idx, e)}
                   onFocus={(e) => handleRowPointerEnter(idx, e)}
                   onBlur={() => setHoveredRowIdx(null)}
-                  className={`group flex items-center justify-between gap-4 py-4 sm:py-5 px-2 sm:px-4 transition-all duration-200 ${
-                    isDimmed ? "opacity-45" : "opacity-100"
-                  } hover:bg-black/15`}
+                  className={`group flex items-center justify-between gap-4 py-4 sm:py-5 px-2 sm:px-4 transition-all duration-200 ${isDimmed ? "opacity-45" : "opacity-100"
+                    } hover:bg-black/15`}
                 >
                   <div className="flex items-center gap-4 sm:gap-6 min-w-0">
                     <span className="font-mono text-xs sm:text-sm text-[var(--cg-coral)] font-bold w-6 shrink-0">
@@ -741,9 +737,8 @@ export default function HomePage() {
 
                     {/* Mobile / Touch Inline Thumbnail Chip */}
                     <div
-                      className={`relative w-11 h-11 shrink-0 overflow-hidden border border-white/30 ${
-                        canHoverPreview ? "hidden" : "block"
-                      }`}
+                      className={`relative w-11 h-11 shrink-0 overflow-hidden border border-white/30 ${canHoverPreview ? "hidden" : "block"
+                        }`}
                     >
                       <Image
                         src={imgSrc}
@@ -789,11 +784,11 @@ export default function HomePage() {
                   opacity: 1,
                   scale: 1,
                   rotate: (hoveredRowIdx ?? 0) % 2 === 0 ? -4 : 3,
-                  y: Math.max(-24, Math.min(120, previewY - 160)),
+                  y: previewY - 120,
                 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-none absolute right-6 lg:right-12 top-6 z-30 w-60 lg:w-72 bg-[var(--cg-ink)] border-2 border-[var(--cg-cream)] shadow-2xl overflow-hidden"
+                className="pointer-events-none absolute right-6 sm:right-10 lg:right-16 top-10 z-30 w-60 lg:w-72 bg-[var(--cg-ink)] border-2 border-[var(--cg-cream)] shadow-2xl overflow-hidden"
               >
                 <div className="relative h-44 w-full">
                   <Image
